@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nad_support_card_bg">#1F1214</color>
+    <color name="nad_support_card_ripple">#28DC2626</color>
+    <color name="nad_support_accent">#DC2626</color>
+</resources>

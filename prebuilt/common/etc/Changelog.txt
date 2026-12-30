@@ -1,0 +1,25 @@
+#TITLE: Nusantara 5.8 · Christmas Edition
+#SUBTITLE: Redmi Note 7 (lavender) · 30 Dec 2026 · ROM Stealth v39.7 Final
+
+[Kernel 4.4.302 LTS, BakaSU & SUSFS v2.4.0]
+- Upgraded kernel base from Linux 4.4.247-perf to Linux 4.4.302-perf (official Linux 4.4 LTS EOL) with WireGuard, Jump Label, and SDM660 fixes
+- Integrated BakaSU (42701), SUSFS v2.4.0 (NonGKI_Kernel_Build_2nd), and native BRENE hardening (sys_fs_ctl built directly into system)
+- Closed raw SVC #0 vectors: fs/xattr.c (getxattr/lgetxattr/listxattr & security.selinux sanitization), inotify_add_watch, /proc/net/{unix,tcp,tcp6}, sysinfo(2), /proc/%d/attr/prev, and /dev/__properties__/* trie
+- Fixed Honeypot Detector VFS/Kernel [C5] mount topology, [B6] priority anchor consistency, and [B14] priority timing step (0/100 CLEAN)
+
+[Tokopedia, Grab, Credolab & Multi-Profile Isolation (v39.5 - v39.6)]
+- Added fs/namei.c mknodat & do_unlinkat differential errno-oracle hardening (Tokopedia liboecsec_ov.so)
+- Added deterministic per-UID bijective inode isolation across fs/stat.c, fs/readdir.c, and fs/proc/task_mmu.c (libbd-install.so)
+- Added per-UID 128-bit eMMC/SD CID isolation (mmc.c/sd.c) and /sys/class/block/loop*/loop/backing_file root-path sanitization (Grab libpsec.so)
+- Added per-profile WifiManager.getDhcpInfo(), PowerProfile battery.capacity, BatteryManager charge counter, AccountManager getUserData/setUserData key namespacing, cross-app ContentResolver blocking, and AppBackupUtils Auto Backup exclusion
+- Upgraded sys_cfg_ctl with full ext_media/ext_obb/public residue swap, deep-clean command, and auto-enroll-all $STORE fix
+
+[Auto-Protect Apps & Shopee/Banking Hardening (v39.4)]
+- Added unified Auto-Protect All User Apps switch (ON by default) across Hide Dev/ADB, Hide Mock Location, Hide App List, and Hide Accessibility
+- Hooked native NDK AMediaDrm_getPropertyByteArray("deviceUniqueId") in libmediandk.so (64/32-bit) bit-identical to Java MediaDrm
+- Isolated boot_count and Phenotype_boot_count per profile; verified Play Integrity via native AlwaysStrong + RKP-Mfr-Auto-Match
+
+[UI/UX, Device & Performance Polish]
+- Redesigned About Phone cards, telemetry tiles, and grouped MD3 preference surfaces matching Christmas MD3 theme
+- Fixed SettingsHomepageActivity startup crash, page transition flicker, and Stay Awake on USB toggle without Developer Options
+- Tuned SDM660 interactive governor, input boost, and SurfaceFlinger frame buffers for smooth 60fps UI
