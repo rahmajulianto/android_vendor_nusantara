@@ -1,1 +1,4 @@
 signing/
+*.pk8
+*.jks
+*keybox*

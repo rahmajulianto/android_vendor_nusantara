@@ -6,8 +6,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.com.google.clientidbase=$(PRODUCT_GMS_CLIENTID_BASE)
 endif
 
-PRODUCT_PACKAGES += \
-    adb_root
+# adb_root removed by ROM Stealth debloat
 
 # Additional props
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
@@ -79,9 +78,7 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 # Enable ccache
 USE_CCACHE := true
 
-# Live Display
-PRODUCT_COPY_FILES += \
-    vendor/nusantara/config/permissions/privapp-permissions-livedisplay.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-livedisplay.xml
+# LiveDisplay permission removed (HIDL dropped in sdm660-common)
 
 # Filesystems tools
 PRODUCT_PACKAGES += \
@@ -112,3 +109,7 @@ PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/nusantara/overlay
 DEVICE_PACKAGE_OVERLAYS += vendor/nusantara/overlay/common
 
 $(call inherit-product-if-exists, external/motorola/faceunlock/config.mk)
+
+# ROM Stealth Changelog
+PRODUCT_COPY_FILES += \
+    vendor/nusantara/prebuilt/common/etc/Changelog.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/Changelog.txt
