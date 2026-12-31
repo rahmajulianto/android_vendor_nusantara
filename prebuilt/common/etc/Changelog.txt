@@ -1,18 +1,63 @@
-#TITLE: Nusantara 5.8 · Christmas Edition (EOL)
-#SUBTITLE: Redmi Note 7 (lavender) · 30 Dec 2026 · ROM Stealth v39.8 Final
+[Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.5.0]
+Build date: 01 Jan 2027 | Android 10 (Security Patch 2026-12-05)
+Maintainer: @admsoloraya (Solo Raya) | Build: user/release-keys
 
-[Clean Debloat, Gboard & Latest WebView]
-- Fixed offline charging blank screen (bundled Pixel animated charger UI + AOSP fallback & clean on-charger init)
-- Debloated unused Nusantara & AOSP apps (adb_root, MatLog, Updater, OmniStyle, LiveWallpapers, StitchImage, PhotoTable, Music, Calendar, Camera2, FM2, LatinIME) while preserving Nusantara 5.8 LTS EOL watermark
-- Set Developer Options default OFF on clean boot (def_development_settings=0)
-- Preinstalled Google Gboard 17.2.3 (preload-arm64-v8a, Play Store updatable) as default system keyboard
-- Upgraded default System WebView to Chromium 159.0.8154.80 (arm64-v8a + armeabi-v7a, API 29+)
+[Native Android 17 Real-Time Blur, Notch-Clear Dynamic Island & Landscape Control Center]
+- Backported native Android 17 Dual Kawase V2 real-time cross-window background blur to SurfaceFlinger and Adreno 512 GLES RenderEngine (1/4x -> 1/8x -> 1/4x pyramid, static VBO, zero glReadPixels stalls)
+- Rewrote LumaDynamicIslandController to anchor dynamically below BOTH DisplayCutout notch and SystemUI status bar (zero camera obstruction, zero status bar overlap, single-envelope GPU morph, idle 3x3 untouchable)
+- Routed unlocked charging animation to Dynamic Island charging pill with native VectorDrawable bolt, removing the full-screen dimmed Charging Animation overlay
+- Guarded Notification Center blur curtain against pinned Heads-Up alerts
+- Rebuilt Landscape Control Center with full DisplayCutout and NavigationBar safe insets, single unified header (+, signal, carrier, battery %, power), and 8-column 4-row modular layout (Connectivity 2x2 + mini-cluster, Media, Brightness/Volume sliders, Wi-Fi pill, Airplane, Screen Record, Torch, Dark Mode, Ringer, Data, Screen Mirroring pill, Bluetooth, Hotspot, Rotation Lock)
 
-[Native Performance Profiles: Balance Performance & Mode Garap]
-- Added native Performance Profile selector in Settings -> ROM Stealth (instant apply & reboot persistent via hidden persist.sys.rom_stealth.perf_mode)
-- Balance Performance: smooth 60fps daily interactive governor, 100ms input boost, CFQ I/O, balanced battery & thermals
-- Mode Garap (Multi-Profile Turbo): higher CPU/GPU responsiveness, 180ms input boost, top-app schedtune=25, deadline 256KB I/O for rapid profile swap & anti-reload VM tuning
+[Security, Bionic ABI, Kernel Stealth & Dual-Detector 0-Detect]
+- Fixed Keymaster 4.0 HMAC Key Agreement at boot (wait_for_keymaster on late-fs), restoring reliable lockscreen Pattern/PIN/Password saving and FPC Fingerprint HAL
+- Backported upstream flat AtexitArray into Bionic libc/linker (seccomp-safe mmap expansion), reconciled dl_iterate_phdr dlpi_adds/dlpi_subs counters, and cleared freed pthread_key destructors
+- Synchronized 1:1 PackageManager vs kernel getpriority/setpriority UID visibility (hidden_pkgs, always_hidden, user_pkgs) and cached .stealth_profile.conf reads via kernel RAM prctl(0x53544C54) for zero pre-AppComponentFactory disk read I/O
+- Verified Duck Detector (0 Danger, 0 Warning, 22 Ready, Overview Clear) and Honeypot Detector v2.6.1 (Clean, Risk 0/100, T1: 0, 53 probes, all 3 domains PASS) with SELinux Enforcing
 
-[Kernel 4.4.302-perf LTS, BakaSU & SUSFS v2.4.0]
-- Upgraded kernel to Linux 4.4.302-perf (builder@localhost, WireGuard, Jump Label) with BakaSU 42701, SUSFS v2.4.0, posix-timers CLOCK_BOOTTIME, and built-in sys_fs_ctl
-- Full ROM Stealth v39.4-v39.6 coverage: Tokopedia errno-oracle & per-UID inode isolation, Grab/Credolab eMMC/SD CID & loop backing_file, Shopee NdkMediaDrm, AccountManager/ContentResolver/AutoBackup isolation, and Honeypot VFS/Kernel CLEAN
+[Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.3]
+Build date: 31 Dec 2026 | Android 10 (Security Patch 2026-12-05)
+Maintainer: @admsoloraya (Solo Raya) | Build: user/release-keys
+
+[Turnkey iOS 26/27 Liquid Glass & Dynamic Island (Android 10 Native)]
+- Backported Luma 0.44.0 Glasmio optical Liquid Glass shader natively to Android 10 using Adreno 512 OpenGL ES 3.0 offscreen FBOs (zero Xposed/LSPosed dependency)
+- Pre-calibrated crystal-clear optical refraction, chromatic RGB rim dispersion, vibrant saturation boost, and bright specular glass bevels directly out of the box with zero manual configuration required
+- Applied complete iOS-Glass-Android-XML icon set across Control Center and Settings homepage (exact metallic Liquid Glass squircle icons)
+- Backported native Dynamic Island around the waterdrop notch for live media playback, charging pulse, incoming alerts, and ongoing download/scan progress
+- Fixed Lockscreen/Notification Center clock digit 4 geometry and stacked notification glass spacing
+
+[About Phone, Maintainer Profile & Structured Changelog]
+- Updated About Phone branding to Nusantara Project EOL (UNOFFICIAL) maintained by @admsoloraya
+- Added dedicated @admsoloraya Maintainer Profile page with bundled Solo Raya banner, live hardware/kernel/security build telemetry, Telegram/GitHub links, and direct Changelog navigation
+- Rebuilt Changelog viewer from raw text dump into clean card-based release notes supporting Dark and Light themes
+
+[Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.2]
+Build date: 31 Dec 2026 | Maintainer: @admsoloraya
+
+[ROM Stealth Auto-Protect & FinaSU Module Conflict Guard]
+- Clarified zero-setup Auto-Protect across all user apps in Settings -> ROM Stealth
+- Added live FinaSU Module Conflict Guard in sys_cfg_sync + AlwaysStrongEngine to auto-yield overlapping PIF, Keybox, and SUSFS layers and flag Dual-Zygisk conflicts
+- Fixed SubSettings ActionBar crash during Dark and Light theme transitions
+- Verified Duck Detector 0 Danger, 0 Warning, 22 Ready (Clear)
+
+[Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.0]
+Build date: 31 Dec 2026 | Maintainer: @admsoloraya
+
+[FinaSU v2.2.3 + SUSFS v2.4.0 + ROM Stealth Deduplication]
+- Integrated FinaSU v2.2.3-a10 (Built-in FolkZygisk, Sui, kernel_umount, selinux_hide) cleanly alongside SUSFS v2.4.0 and ROM Stealth
+- Eliminated duplicate slow_avc_audit kprobe when inline SUSFS AVC spoofing is compiled in
+- Fixed inode consistency across fs/readdir.c, fs/stat.c, and fs/proc/task_mmu.c when sus_kstat is active
+- Mirrored strict/hidden applist filtering symmetrically in setpriority(PRIO_USER) and getpriority(PRIO_USER)
+- Synchronized /proc/version with SUSFS spoofed uname buffer
+- Added native Uptime Change (Off / Random on Boot / Custom) in Settings -> ROM Stealth
+- Hardened AlwaysStrong Key Attestation with RFC 5280 validity alignment and AuthorityKeyIdentifier (OID 2.5.29.35)
+
+[Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v39.8]
+Build date: 30 Dec 2026 | Maintainer: @admsoloraya
+
+[Kernel 4.4.302-perf, Performance Profiles & Clean Debloat]
+- Upgraded kernel to Linux 4.4.302-perf (builder@localhost) with WireGuard, SUSFS v2.4.0, and fixed Android 10 qpnp-haptic DTB
+- Added Balance Performance and Mode Garap profiles in Settings -> ROM Stealth
+- Fixed offline charging blank screen with bundled charger assets
+- Preinstalled Gboard 17.2.3 and upgraded System WebView to Chromium 159.0.8154.80
+- Debloated unused legacy Nusantara and AOSP packages and set Developer Options default OFF on clean boot
