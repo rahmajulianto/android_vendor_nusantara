@@ -10,6 +10,8 @@ Maintainer: @admsoloraya | Build: user/release-keys
 - Normalized Zygote child main-thread I/O accounting baseline on first app Binder initialization (BINDER_SET_MAX_THREADS) so normal and isolated processes start symmetrically even with Zygisk/Sui active
 - Allowed system_server getpgid on app_zygote in SELinux policy to eliminate repeated audit denials during AppZygote app launches
 - Restored truthful KeyguardManager.isDeviceSecure() reporting and replaced synchronized BinderProxy WeakHashMap lookup in StealthProfileHook with lock-free service tracking
+- Separated automatic global ROM Stealth protection (HMA root/modding app-list hide, Hide ADB/Dev, Mock GPS, Accessibility, Kernel SUSFS/Zygisk/SELinux/B15 stealth) from manual per-app App Profiles & Privacy; removed Auto-Isolate New App Profiles so normal apps (WhatsApp voice recorder, storage, SMS, telephone) never get auto-isolated
+- Added Remove from App Profiles (unenroll) in StealthProfiles and sys_cfg_ctl with proper Android 10 storage/clipboard AppOps restoration without touching user app data, and fixed boot_sec.txt pipe redirection to eliminate system_server SELinux AVC denials
 
 [iOS Settings UI/UX, Maintainer/Changelog Split & Launcher Stealth Overlay]
 - Rebuilt Storage screen with native iOS horizontal multi-segment capsule bar (IosStorageBarView) driven by live category bytes, wrapped legend, Recommendations card (Storage manager + Free up space), and single-line color-coded category rows with no double borders or progress bars
