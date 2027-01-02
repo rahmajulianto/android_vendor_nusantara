@@ -31,7 +31,7 @@ PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 # Dexopt boot types
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     pm.dexopt.first-boot=extract \
-    pm.dexopt.boot=verify
+    pm.dexopt.boot=speed-profile
 
 # Dexopt filters
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
@@ -41,7 +41,7 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     pm.dexopt.inactive=verify \
     pm.dexopt.shared=speed
 
-# dex2oat threads (default)
+# dex2oat threads (capped at 4 to prevent thermal core-offlining during background dexopt)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    dalvik.vm.dex2oat-threads=8 \
-    dalvik.vm.boot-dex2oat-threads=8
+    dalvik.vm.dex2oat-threads=4 \
+    dalvik.vm.boot-dex2oat-threads=6
