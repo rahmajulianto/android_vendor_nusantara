@@ -7,6 +7,7 @@ Maintainer: @admsoloraya | Build: user/release-keys
 - Set LITTLE cluster cpu0/core_ctl/min_cpus=4, tuned big cluster cpu4/core_ctl (busy_up=45, busy_down=20, offline_delay=250ms), and lowered sched_upmigrate/downmigrate to 80/65 for faster app cold starts
 - Tuned Kernel 4.4 non-PSI LMKD (ro.lmk.use_psi=false, swap_free_low_percentage=25, critical_upgrade=true, kill_heaviest_task=true) and lowered vm.swappiness from 100 to 60 to prevent ZRAM swap saturation on 4 GB RAM
 - Eliminated 3.5-minute post-boot fork and SettingsProvider storm in sys_cfg_ctl sync-all (single-pass secure settings and UID cache, skipping unchanged persistent profile/SSAID rewrites while restoring /proc/stealth_uid_map in ~2s) and gated sys_cfg_sync idle guard checks on settings_global.xml mtime
+- Normalized Zygote child main-thread I/O accounting baseline on first app Binder initialization (BINDER_SET_MAX_THREADS) so normal and isolated processes start symmetrically even with Zygisk/Sui active
 - Allowed system_server getpgid on app_zygote in SELinux policy to eliminate repeated audit denials during AppZygote app launches
 - Restored truthful KeyguardManager.isDeviceSecure() reporting and replaced synchronized BinderProxy WeakHashMap lookup in StealthProfileHook with lock-free service tracking
 
