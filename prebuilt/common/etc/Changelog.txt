@@ -1,6 +1,27 @@
+[Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.6]
+Build date: 02 Jan 2027 | Android 10 (Security Patch 2026-12-05)
+Maintainer: @admsoloraya | Build: user/release-keys
+
+[SDM660 Thermal, CPU Core Control, Memory & App Launch Performance]
+- Tuned thermal-engine-normal.conf and thermal-engine-camera.conf so CPU cores (cpu2, cpu3, cpu5, cpu7) are no longer hotplugged offline at 42-46C under normal use/charging, applying smooth frequency scaling before high-temp hotplug while preserving all hardware safety limits
+- Set LITTLE cluster cpu0/core_ctl/min_cpus=4, tuned big cluster cpu4/core_ctl (busy_up=45, busy_down=20, offline_delay=250ms), and lowered sched_upmigrate/downmigrate to 80/65 for faster app cold starts
+- Tuned Kernel 4.4 non-PSI LMKD (ro.lmk.use_psi=false, swap_free_low_percentage=25, critical_upgrade=true, kill_heaviest_task=true) and lowered vm.swappiness from 100 to 60 to prevent ZRAM swap saturation on 4 GB RAM
+- Eliminated 3.5-minute post-boot fork and SettingsProvider storm in sys_cfg_ctl sync-all (single-pass secure settings and UID cache, skipping unchanged persistent profile/SSAID rewrites while restoring /proc/stealth_uid_map in ~2s) and gated sys_cfg_sync idle guard checks on settings_global.xml mtime
+- Allowed system_server getpgid on app_zygote in SELinux policy to eliminate repeated audit denials during AppZygote app launches
+- Restored truthful KeyguardManager.isDeviceSecure() reporting and replaced synchronized BinderProxy WeakHashMap lookup in StealthProfileHook with lock-free service tracking
+
+[iOS Settings UI/UX, Maintainer/Changelog Split & Launcher Stealth Overlay]
+- Rebuilt Storage screen with native iOS horizontal multi-segment capsule bar (IosStorageBarView) driven by live category bytes, wrapped legend, Recommendations card (Storage manager + Free up space), and single-line color-coded category rows with no double borders or progress bars
+- Split Maintainer and Changelog cleanly: Maintainer focuses strictly on @admsoloraya (no build spec clutter), while all 7 build specifications now live in a grouped Build Information card at the top of Changelog
+- Fixed Dual-SIM consistency across Settings (Cellular SIM list now reflects isSubscriptionEnabled matching Turn On This Line), Status Bar (hides disabled SIMs and always puts the default data SIM on the primary top bars), and Control Center header (filters disabled SIMs and checks ServiceState before drawing signal bars)
+- Polished Apps & notifications (removed double card in SettingsLib app_entities_header and top empty gap), Sound volume sliders (fixed thumb overhang at zero), Accounts (separated Auto-sync card), Network & internet (removed duplicate MultiNetworkHeader rows and grouped secondary card), and Privacy (aligned blank-icon GMS rows and halved PermissionGroup IPCs)
+- Replaced washed-out Launcher3 Stealth popup icon with crisp 20dp shield vector matching system popup icon tint and stroke weight
+- Isolated StealthProfiles ProfileQuickSwitchActivity into its own translucent overlay task (singleInstance + dedicated taskAffinity) so tapping Stealth on the Homescreen floats directly over the wallpaper without pulling App Profiles & Privacy to the front
+- Centered AppProfilesActivity loading state and moved app icon decoding to an asynchronous LruCache executor
+
 [Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.5.0]
 Build date: 01 Jan 2027 | Android 10 (Security Patch 2026-12-05)
-Maintainer: @admsoloraya (Solo Raya) | Build: user/release-keys
+Maintainer: @admsoloraya | Build: user/release-keys
 
 [Native Android 17 Real-Time Blur, Notch-Clear Dynamic Island & Landscape Control Center]
 - Backported native Android 17 Dual Kawase V2 real-time cross-window background blur to SurfaceFlinger and Adreno 512 GLES RenderEngine (1/4x -> 1/8x -> 1/4x pyramid, static VBO, zero glReadPixels stalls)
@@ -17,7 +38,7 @@ Maintainer: @admsoloraya (Solo Raya) | Build: user/release-keys
 
 [Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.3]
 Build date: 31 Dec 2026 | Android 10 (Security Patch 2026-12-05)
-Maintainer: @admsoloraya (Solo Raya) | Build: user/release-keys
+Maintainer: @admsoloraya | Build: user/release-keys
 
 [Turnkey iOS 26/27 Liquid Glass & Dynamic Island (Android 10 Native)]
 - Backported Luma 0.44.0 Glasmio optical Liquid Glass shader natively to Android 10 using Adreno 512 OpenGL ES 3.0 offscreen FBOs (zero Xposed/LSPosed dependency)
@@ -28,7 +49,7 @@ Maintainer: @admsoloraya (Solo Raya) | Build: user/release-keys
 
 [About Phone, Maintainer Profile & Structured Changelog]
 - Updated About Phone branding to Nusantara Project EOL (UNOFFICIAL) maintained by @admsoloraya
-- Added dedicated @admsoloraya Maintainer Profile page with bundled Solo Raya banner, live hardware/kernel/security build telemetry, Telegram/GitHub links, and direct Changelog navigation
+- Added dedicated @admsoloraya Maintainer Profile page with bundled maintainer banner, live hardware/kernel/security build telemetry, Telegram/GitHub links, and direct Changelog navigation
 - Rebuilt Changelog viewer from raw text dump into clean card-based release notes supporting Dark and Light themes
 
 [Nusantara EOL Unofficial · Redmi Note 7 (lavender) · v40.2]
